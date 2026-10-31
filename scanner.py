@@ -1,23 +1,28 @@
-def remove_single_line_comment(line):
-    in_string = False
+# os is used for working with file/folder paths and checking files/directories
+import os
+# sys is used to read command-line arguments passed to scanner.py
+import sys
 
-    for i in range(len(line) - 1):
-        if line[i] == '"':
-            in_string = not in_string
+path = sys.argv[1]
 
-        if line[i:i+2] == "//" and not in_string:
-            return line[:i]
+if not os.path.exists(path):
+    print("ERROR: File or folder not found.")
 
-    return line
+if os.path.isfile(path):
+    # scan one file
+    if path.endswith(".c"): #later if have more time add more supported files like py, cpp, or java
+        print("Supported C file")
+    else:
+        print("ERROR: Unsupported file type")
 
+elif os.path.isdir(path):
+    files = os.listdir(path)
 
-filename = input("Enter the file to scan: ")
+    if len(files) == 0:
+        print("ERROR: No supported source files found.")
+    else:
+        for filename in files:
+            file_path = os.path.join(path, filename)
 
-with open(filename, "r") as file:
-    for line_number, line in enumerate(file, start=1):
-        print(f"{line_number}: {line.rstrip()}")
-
-        code_line = remove_single_line_comment(line).strip()
-
-        if "gets(" in code_line:
-            print(f"WARNING: possible unsafe function gets() on line {line_number}")
+            if os.path.isfile(file_path):
+                print(f"Found file: {file_path}")

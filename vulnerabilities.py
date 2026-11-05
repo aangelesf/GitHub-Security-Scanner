@@ -91,3 +91,58 @@ def check_gets(line, line_number):
         }
 
     return None
+
+
+
+
+
+
+
+# strcpy() detection
+
+def track_char_buffer(line, buffer_sizes):
+    # Looks for declarations like:
+    # char buffer[10];
+
+    match = re.search(r"\bchar\s+(\w+)\s*\[\s*(\d+)\s*\]", line)
+
+    if match:
+        buffer_name = match.group(1)
+        buffer_size = int(match.group(2))
+
+        buffer_sizes[buffer_name] = buffer_size
+
+def check_strcpy(line, line_number, buffer_sizes):
+    # Looks for strcpy(destination, "literal");
+    match = re.search(
+        r'\bstrcpy\s*\(\s*(\w+)\s*,\s*"([^"]*)"\s*\)',
+        line
+    )
+
+    if not match:
+        return None
+
+    destination = match.group(1)
+    source = match.group(2)
+
+    # If we do not know the destination size, do not make a claim
+    if destination not in buffer_sizes:
+        return None
+
+    destination_size = buffer_sizes[destination]
+
+    # +1 because C strings require a null terminator
+    required_size = len(source) + 1
+
+    if required_size > destination_size:
+        return {
+            "type": "Potential buffer overflow",
+            "line": line_number,
+            "code": line.strip(),
+            "reason": (
+                f'strcpy() copies a string requiring {required_size} bytes '
+                f'into {destination}[{destination_size}].'
+            )
+        }
+
+    return None

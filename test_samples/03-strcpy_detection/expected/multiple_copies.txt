@@ -1,0 +1,4 @@
+WARNING: Potential buffer overflow
+Line: 8
+Code: strcpy(unsafe_buffer, "Hello World");
+Reason: strcpy() copies a string requiring 12 bytes into unsafe_buffer[5].

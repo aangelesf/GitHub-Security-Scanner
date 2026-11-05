@@ -1,0 +1,8 @@
+WARNING: Potential buffer overflow
+Line: 7
+Code: gets(first);
+Reason: gets() does not limit the amount of input read into the destination buffer.
+WARNING: Potential buffer overflow
+Line: 8
+Code: gets(second);
+Reason: gets() does not limit the amount of input read into the destination buffer.

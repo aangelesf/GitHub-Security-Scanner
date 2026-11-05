@@ -10,7 +10,7 @@ def run_test(test_file, expected_file):
 
     # Run scanner.py on the test file
     result = subprocess.run(
-        ["py", "scanner.py", test_file],
+        [sys.executable, "scanner.py", test_file],
         capture_output=True,
         text=True
     )
@@ -108,7 +108,7 @@ def run_folder(test_folder):
 if __name__ == "__main__":
 
     if len(sys.argv) != 2:
-        print("Usage: py runtests.py <test-folder>")
+        print("Usage: python runtests.py <test-folder>")
         sys.exit(1)
 
     test_folder = sys.argv[1]

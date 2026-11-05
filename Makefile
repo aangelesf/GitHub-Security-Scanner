@@ -57,10 +57,10 @@ test02:
 	@echo ==============================
 	@echo TEST02 - GETS DETECTION
 	@echo ==============================
-	@py runtests.py $(TEST02)
+	@python runtests.py $(TEST02)
 
 test03:
 	@echo ==============================
 	@echo TEST03 - STRCPY DETECTION
 	@echo ==============================
-	@py runtests.py $(TEST03)
+	@python runtests.py $(TEST03)

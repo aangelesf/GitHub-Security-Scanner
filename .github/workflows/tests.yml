@@ -25,3 +25,6 @@ jobs:
 
       - name: Run strcpy() tests
         run: make test03
+
+      - name: Run recursive scanning tests
+        run: make test04

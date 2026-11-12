@@ -1,0 +1,8 @@
+WARNING: Potential buffer overflow
+Line: 5
+Code: strcpy(username, "Antonio");
+Reason: strcpy() copies a string requiring 8 bytes into username[5].
+WARNING: Potential buffer overflow
+Line: 5
+Code: gets(buffer);
+Reason: gets() does not limit the amount of input read into the destination buffer.

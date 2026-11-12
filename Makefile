@@ -1,6 +1,7 @@
 TEST01 = test_samples/01-basic_scanning
 TEST02 = test_samples/02-gets_detection
 TEST03 = test_samples/03-strcpy_detection
+TEST04 = test_samples/04-recursive_scanning
 
 run:
 	py scanner.py
@@ -64,3 +65,9 @@ test03:
 	@echo TEST03 - STRCPY DETECTION
 	@echo ==============================
 	@python runtests.py $(TEST03)
+
+test04:
+	@echo ==============================
+	@echo TEST04 - RECURSIVE SCANNING
+	@echo ==============================
+	@python runtests.py $(TEST04)

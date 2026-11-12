@@ -64,8 +64,7 @@ def scan_file(file_path):
                 print(f"Reason: {strcpy_result['reason']}")
 
     # Only print this after all vulnerability checks are complete
-    if not vulnerability_found:
-        print("No vulnerabilities detected.")
+    return vulnerability_found
 
 
 path = sys.argv[1]
@@ -75,18 +74,30 @@ if not os.path.exists(path):
 
 elif os.path.isfile(path):
     if path.endswith(".c"):
-        scan_file(path)
+        if not scan_file(path):
+            print("No vulnerabilities detected.")
     else:
         print("ERROR: Unsupported file type")
 
 elif os.path.isdir(path):
-    files = os.listdir(path)
+    supported_files_found = False
+    vulnerability_found = False
 
-    if len(files) == 0:
-        print("ERROR: No supported source files found.")
-    else:
+    for root, dirs, files in os.walk(path):
+        dirs.sort()
+        files.sort()
+
         for filename in files:
-            file_path = os.path.join(path, filename)
+            if filename.endswith(".c"):
+                supported_files_found = True
 
-            if os.path.isfile(file_path) and file_path.endswith(".c"):
-                scan_file(file_path)
+                file_path = os.path.join(root, filename)
+
+                if scan_file(file_path):
+                    vulnerability_found = True
+
+    if not supported_files_found:
+        print("ERROR: No supported source files found.")
+
+    elif not vulnerability_found:
+        print("No vulnerabilities detected.")

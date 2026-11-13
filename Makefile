@@ -2,6 +2,7 @@ TEST01 = test_samples/01-basic_scanning
 TEST02 = test_samples/02-gets_detection
 TEST03 = test_samples/03-strcpy_detection
 TEST04 = test_samples/04-recursive_scanning
+TEST05 = test_samples/05-file_reporting
 
 run:
 	py scanner.py
@@ -71,3 +72,9 @@ test04:
 	@echo TEST04 - RECURSIVE SCANNING
 	@echo ==============================
 	@python runtests.py $(TEST04)
+
+test05:
+	@echo ==============================
+	@echo TEST05 - FILE REPORTING
+	@echo ==============================
+	@python runtests.py $(TEST05)

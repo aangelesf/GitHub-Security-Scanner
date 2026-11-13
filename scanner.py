@@ -13,7 +13,7 @@ from vulnerabilities import (
 )
 
 
-def scan_file(file_path):
+def scan_file(file_path, display_path):
     # Keeps track of whether we are inside a /* */ block comment
     in_block_comment = False
 
@@ -44,6 +44,7 @@ def scan_file(file_path):
                 vulnerability_found = True
 
                 print(f"WARNING: {gets_result['type']}")
+                print(f"File: {display_path}")
                 print(f"Line: {gets_result['line']}")
                 print(f"Code: {gets_result['code']}")
                 print(f"Reason: {gets_result['reason']}")
@@ -59,6 +60,7 @@ def scan_file(file_path):
                 vulnerability_found = True
 
                 print(f"WARNING: {strcpy_result['type']}")
+                print(f"File: {display_path}")
                 print(f"Line: {strcpy_result['line']}")
                 print(f"Code: {strcpy_result['code']}")
                 print(f"Reason: {strcpy_result['reason']}")
@@ -74,7 +76,7 @@ if not os.path.exists(path):
 
 elif os.path.isfile(path):
     if path.endswith(".c"):
-        if not scan_file(path):
+        if not scan_file(path, path):
             print("No vulnerabilities detected.")
     else:
         print("ERROR: Unsupported file type")
@@ -92,8 +94,9 @@ elif os.path.isdir(path):
                 supported_files_found = True
 
                 file_path = os.path.join(root, filename)
+                display_path = os.path.relpath(file_path, path).replace("\\", "/")
 
-                if scan_file(file_path):
+                if scan_file(file_path, display_path):
                     vulnerability_found = True
 
     if not supported_files_found:

@@ -1,4 +1,5 @@
 WARNING: Potential buffer overflow
+File: test_samples/03-strcpy_detection\pass\unsafe_literal_copy.c
 Line: 6
 Code: strcpy(buffer, "Hello World");
 Reason: strcpy() copies a string requiring 12 bytes into buffer[5].

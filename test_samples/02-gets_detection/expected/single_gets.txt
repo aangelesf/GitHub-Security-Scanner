@@ -1,5 +1,5 @@
 WARNING: Potential buffer overflow
-File: test_samples/02-gets_detection\pass\single_gets.c
+File: test_samples/02-gets_detection/pass/single_gets.c
 Line: 6
 Code: gets(buffer);
 Reason: gets() does not limit the amount of input read into the destination buffer.

@@ -76,7 +76,9 @@ if not os.path.exists(path):
 
 elif os.path.isfile(path):
     if path.endswith(".c"):
-        if not scan_file(path, path):
+        display_path = path.replace("\\", "/")
+
+        if not scan_file(path, display_path):
             print("No vulnerabilities detected.")
     else:
         print("ERROR: Unsupported file type")

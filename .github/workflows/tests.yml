@@ -28,3 +28,6 @@ jobs:
 
       - name: Run recursive scanning tests
         run: make test04
+
+      - name: Run file reporting tests
+        run: make test05

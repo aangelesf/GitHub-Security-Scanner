@@ -20,14 +20,5 @@ jobs:
       - name: Install make
         run: sudo apt-get update && sudo apt-get install -y make
 
-      - name: Run gets() tests
-        run: make test02
-
-      - name: Run strcpy() tests
-        run: make test03
-
-      - name: Run recursive scanning tests
-        run: make test04
-
-      - name: Run file reporting tests
-        run: make test05
+      - name: Run security scanner tests
+        run: make test

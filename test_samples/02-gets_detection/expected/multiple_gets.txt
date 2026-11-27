@@ -8,3 +8,10 @@ File: test_samples/02-gets_detection/pass/multiple_gets.c
 Line: 8
 Code: gets(second);
 Reason: gets() does not limit the amount of input read into the destination buffer.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 2
+==============================

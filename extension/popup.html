@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        GitHub Security Scanner
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="popup.css"
+    >
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>
+                GitHub Security Scanner
+            </h1>
+
+            <p>
+                Security analysis for C repositories
+            </p>
+
+        </div>
+
+
+        <div class="repository-card">
+
+            <span class="label">
+                CURRENT REPOSITORY
+            </span>
+
+            <div id="repository-name">
+                Detecting repository...
+            </div>
+
+        </div>
+
+
+        <button
+            id="scan-button"
+            disabled
+        >
+            Scan Repository
+        </button>
+
+
+        <div id="status">
+            Checking current page...
+        </div>
+
+
+        <div
+            id="results"
+            class="hidden"
+        >
+
+            <div class="summary">
+
+                <div>
+
+                    <span class="summary-label">
+                        FILES
+                    </span>
+
+                    <span id="files-scanned">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="summary-label">
+                        FINDINGS
+                    </span>
+
+                    <span id="findings-count">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <pre id="scan-output"></pre>
+
+        </div>
+
+    </div>
+
+
+    <script src="popup.js"></script>
+
+</body>
+
+</html>

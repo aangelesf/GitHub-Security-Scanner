@@ -1,0 +1,12 @@
+WARNING: Potential buffer overflow
+File: test_samples/08-strcat-detection/pass/strcat_after_known_init.c
+Line: 6
+Code: strcat(buffer, "abc");
+Reason: strcat() requires 9 bytes for buffer[8], which exceeds the destination buffer.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Security Scanner",
+  "version": "1.0",
+  "description": "Scan GitHub C repositories for potential security vulnerabilities.",
+
+  "permissions": [
+    "activeTab",
+    "nativeMessaging"
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "github-security-scanner@aangeles"
+    }
+  },
+
+  "action": {
+    "default_title": "GitHub Security Scanner",
+    "default_popup": "popup.html"
+  }
+}

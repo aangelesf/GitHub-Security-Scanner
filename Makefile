@@ -4,6 +4,12 @@ TEST03 = test_samples/03-strcpy_detection
 TEST04 = test_samples/04-recursive_scanning
 TEST05 = test_samples/05-file_reporting
 TEST06 = test_samples/06-scan_summary
+TEST07 = test_samples/07-scanf-detection
+TEST08 = test_samples/08-strcat-detection
+TEST09 = test_samples/09-format-string-detection
+TEST10 = test_samples/10-system-command-detection
+TEST11 = test_samples/11-header-scanning
+
 
 run:
 	py scanner.py
@@ -86,6 +92,36 @@ test06:
 	@echo ==============================
 	@python runtests.py $(TEST06)
 
+test07:
+	@echo ==============================
+	@echo TEST07 - SCANF DETECTION
+	@echo ==============================
+	@python runtests.py $(TEST07)
+
+test08:
+	@echo ==============================
+	@echo TEST08 - STRCAT DETECTION
+	@echo ==============================
+	@python runtests.py $(TEST08)
+
+test09:
+	@echo ==============================
+	@echo TEST09 - FORMAT STRING DETECTION
+	@echo ==============================
+	@python runtests.py $(TEST09)
+
+test10:
+	@echo ==============================
+	@echo TEST10 - SYSTEM DETECTION
+	@echo ==============================
+	@python runtests.py $(TEST10)
+
+test11:
+	@echo ==============================
+	@echo TEST11 - HEADER DETECTION
+	@echo ==============================
+	@python runtests.py $(TEST11)
+
 test:
 	@echo ==============================
 	@echo RUNNING ALL AUTOMATED TESTS
@@ -95,3 +131,8 @@ test:
 	@$(MAKE) test04
 	@$(MAKE) test05
 	@$(MAKE) test06
+	@$(MAKE) test07
+	@$(MAKE) test08
+	@$(MAKE) test09
+	@$(MAKE) test10
+	@$(MAKE) test11

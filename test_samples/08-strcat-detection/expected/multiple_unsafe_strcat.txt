@@ -1,0 +1,17 @@
+WARNING: Potential buffer overflow
+File: test_samples/08-strcat-detection/pass/multiple_unsafe_strcat.c
+Line: 8
+Code: strcat(first, "de");
+Reason: strcat() requires 6 bytes for first[5], which exceeds the destination buffer.
+WARNING: Potential buffer overflow
+File: test_samples/08-strcat-detection/pass/multiple_unsafe_strcat.c
+Line: 9
+Code: strcat(second, "hello");
+Reason: strcat() requires 8 bytes for second[6], which exceeds the destination buffer.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 2
+==============================

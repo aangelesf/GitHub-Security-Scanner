@@ -1,0 +1,17 @@
+WARNING: Potential command injection
+File: test_samples/10-system-command-detection/pass/multiple_unsafe_system.c
+Line: 11
+Code: system(first);
+Reason: system() executes user-controlled data as a shell command.
+WARNING: Potential command injection
+File: test_samples/10-system-command-detection/pass/multiple_unsafe_system.c
+Line: 12
+Code: system(second);
+Reason: system() executes user-controlled data as a shell command.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 2
+==============================

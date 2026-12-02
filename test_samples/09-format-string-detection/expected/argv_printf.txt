@@ -1,0 +1,12 @@
+WARNING: Potential format string vulnerability
+File: test_samples/09-format-string-detection/pass/argv_printf.c
+Line: 5
+Code: printf(argv[1]);
+Reason: printf() uses user-controlled data directly as the format string.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

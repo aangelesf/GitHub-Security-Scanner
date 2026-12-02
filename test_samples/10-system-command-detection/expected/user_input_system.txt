@@ -1,0 +1,12 @@
+WARNING: Potential command injection
+File: test_samples/10-system-command-detection/pass/user_input_system.c
+Line: 8
+Code: system(command);
+Reason: system() executes user-controlled data as a shell command.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

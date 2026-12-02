@@ -1,0 +1,12 @@
+WARNING: Potential buffer overflow
+File: test_samples/07-scanf-detection/pass/width_exceeds_buffer.c
+Line: 5
+Code: scanf("%20s", name);
+Reason: scanf() allows up to 20 characters for name[10], which exceeds the safe maximum of 9.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

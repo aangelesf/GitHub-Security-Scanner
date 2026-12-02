@@ -1,0 +1,8 @@
+No vulnerabilities detected.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 0
+==============================

@@ -9,7 +9,13 @@ from vulnerabilities import (
     remove_comments,
     check_gets,
     track_char_buffer,
-    check_strcpy
+    check_strcpy,
+    check_scanf,
+    track_char_buffer_length,
+    check_strcat,
+    track_user_controlled_input,
+    check_printf_format_string,
+    check_system_command
 )
 
 
@@ -23,6 +29,8 @@ def scan_file(file_path, display_path):
     # Stores known char buffer sizes
     # Example: {"buffer": 10}
     buffer_sizes = {}
+    buffer_lengths = {}
+    user_controlled = set()
 
     with open(file_path, "r") as file:
         for line_number, line in enumerate(file, start=1):
@@ -36,6 +44,12 @@ def scan_file(file_path, display_path):
             # Track char array declarations such as:
             # char buffer[10];
             track_char_buffer(clean_line, buffer_sizes)
+            track_char_buffer_length(clean_line, buffer_lengths)
+
+            track_user_controlled_input(
+                clean_line,
+                user_controlled
+            )
 
             # Check for unsafe gets() usage
             gets_result = check_gets(clean_line, line_number)
@@ -65,69 +79,150 @@ def scan_file(file_path, display_path):
                 print(f"Code: {strcpy_result['code']}")
                 print(f"Reason: {strcpy_result['reason']}")
 
+
+            scanf_result = check_scanf(
+                clean_line,
+                line_number,
+                buffer_sizes
+            )
+
+            if scanf_result:
+                vulnerability_found += 1
+                print(f"WARNING: {scanf_result['type']}")
+                print(f"File: {display_path}")
+                print(f"Line: {scanf_result['line']}")
+                print(f"Code: {scanf_result['code']}")
+                print(f"Reason: {scanf_result['reason']}")    
+
+            strcat_result = check_strcat(
+                clean_line,
+                line_number,
+                buffer_sizes,
+                buffer_lengths
+            )
+
+            if strcat_result:
+                vulnerability_found += 1
+
+                print(f"WARNING: {strcat_result['type']}")
+                print(f"File: {display_path}")
+                print(f"Line: {strcat_result['line']}")
+                print(f"Code: {strcat_result['code']}")
+                print(f"Reason: {strcat_result['reason']}")
+
+            printf_result = check_printf_format_string(
+                clean_line,
+                line_number,
+                user_controlled
+            )
+
+            if printf_result:
+                vulnerability_found += 1
+
+                print(f"WARNING: {printf_result['type']}")
+                print(f"File: {display_path}")
+                print(f"Line: {printf_result['line']}")
+                print(f"Code: {printf_result['code']}")
+                print(f"Reason: {printf_result['reason']}")
+
+            system_result = check_system_command(
+                clean_line,
+                line_number,
+                user_controlled
+            )
+
+            if system_result:
+                vulnerability_found += 1
+
+                print(f"WARNING: {system_result['type']}")
+                print(f"File: {display_path}")
+                print(f"Line: {system_result['line']}")
+                print(f"Code: {system_result['code']}")
+                print(f"Reason: {system_result['reason']}")
+ 
     # Only print this after all vulnerability checks are complete
     return vulnerability_found
 
 
-path = sys.argv[1]
+def main():
+    
+    if len(sys.argv) != 2:
+        print("Usage: python scanner.py <file-or-folder>")
+        return
+    
+    path = sys.argv[1]
 
-if not os.path.exists(path):
-    print("ERROR: File or folder not found.")
+    if not os.path.exists(path):
+        print("ERROR: File or folder not found.")
 
-elif os.path.isfile(path):
-    if path.endswith(".c"):
-        display_path = path.replace("\\", "/")
+    elif os.path.isfile(path):
+        if path.endswith((".c", ".h")):
+            display_path = path.replace("\\", "/")
 
-        vulnerability_found = scan_file(path, display_path)
+            vulnerability_found = scan_file(
+                path,
+                display_path
+            )
 
-        if vulnerability_found == 0:
-            print("No vulnerabilities detected.")
+            if vulnerability_found == 0:
+                print("No vulnerabilities detected.")
 
-        print()
-        print("==============================")
-        print("Scan Summary")
-        print("==============================")
-        print("Files scanned: 1")
-        print(f"Vulnerabilities found: {vulnerability_found}")
-        print("==============================")
+            print()
+            print("==============================")
+            print("Scan Summary")
+            print("==============================")
+            print("Files scanned: 1")
+            print(f"Vulnerabilities found: {vulnerability_found}")
+            print("==============================")
 
-    else:
-        print("ERROR: Unsupported file type")
+        else:
+            print("ERROR: Unsupported file type")
 
-elif os.path.isdir(path):
-    supported_files_found = 0
-    vulnerability_found = 0
+    elif os.path.isdir(path):
+        supported_files_found = 0
+        vulnerability_found = 0
 
-    for root, dirs, files in os.walk(path):
-        dirs.sort()
-        files.sort()
+        for root, dirs, files in os.walk(path):
+            dirs.sort()
+            files.sort()
 
-        for filename in files:
-            if filename.endswith(".c"):
-                supported_files_found += 1
+            for filename in files:
+                if filename.endswith((".c", ".h")):
+                    supported_files_found += 1
 
-                file_path = os.path.join(root, filename)
-                display_path = os.path.relpath(
-                    file_path,
-                    path
-                ).replace("\\", "/")
+                    file_path = os.path.join(
+                        root,
+                        filename
+                    )
 
-                vulnerability_found += scan_file(
-                    file_path,
-                    display_path
-                )
+                    display_path = os.path.relpath(
+                        file_path,
+                        path
+                    ).replace("\\", "/")
 
-    if supported_files_found == 0:
-        print("ERROR: No supported source files found.")
+                    vulnerability_found += scan_file(
+                        file_path,
+                        display_path
+                    )
 
-    else:
-        if vulnerability_found == 0:
-            print("No vulnerabilities detected.")
+        if supported_files_found == 0:
+            print("ERROR: No supported C source or header files found.")
 
-        print()
-        print("==============================")
-        print("Scan Summary")
-        print("==============================")
-        print(f"Files scanned: {supported_files_found}")
-        print(f"Vulnerabilities found: {vulnerability_found}")
-        print("==============================")
+        else:
+            if vulnerability_found == 0:
+                print("No vulnerabilities detected.")
+
+            print()
+            print("==============================")
+            print("Scan Summary")
+            print("==============================")
+            print(f"Files scanned: {supported_files_found}")
+            print(
+                f"Vulnerabilities found: "
+                f"{vulnerability_found}"
+            )
+            print("==============================")
+
+
+if __name__ == "__main__":
+    main()

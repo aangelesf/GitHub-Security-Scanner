@@ -1,0 +1,12 @@
+WARNING: Potential buffer overflow
+File: test_samples/07-scanf-detection/pass/unbounded_scanf.c
+Line: 5
+Code: scanf("%s", name);
+Reason: scanf() uses %s without a width limit for name[10], which may overflow the destination buffer.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

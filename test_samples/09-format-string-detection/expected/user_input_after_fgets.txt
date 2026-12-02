@@ -1,0 +1,12 @@
+WARNING: Potential format string vulnerability
+File: test_samples/09-format-string-detection/pass/user_input_after_fgets.c
+Line: 8
+Code: printf(message);
+Reason: printf() uses user-controlled data directly as the format string.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

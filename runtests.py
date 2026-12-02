@@ -74,7 +74,7 @@ def run_folder(test_folder):
 
             # Test02/Test03 style:
             # individual .c files
-            if os.path.isfile(test_path) and name.endswith(".c"):
+            if os.path.isfile(test_path) and name.endswith((".c", ".h")):
                 expected_name = os.path.splitext(name)[0] + ".txt"
 
             # Test04 style:

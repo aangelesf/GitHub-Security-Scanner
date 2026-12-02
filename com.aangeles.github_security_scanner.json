@@ -1,0 +1,9 @@
+{
+  "name": "com.aangeles.github_security_scanner",
+  "description": "Native host for GitHub Security Scanner",
+  "path": "C:\\Users\\aange\\OneDrive\\Desktop\\GitHub_Scanner\\native_host.bat",
+  "type": "stdio",
+  "allowed_extensions": [
+    "github-security-scanner@aangeles"
+  ]
+}

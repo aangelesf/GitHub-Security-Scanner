@@ -62,6 +62,7 @@ def scan_file(file_path, display_path):
                 print(f"Line: {gets_result['line']}")
                 print(f"Code: {gets_result['code']}")
                 print(f"Reason: {gets_result['reason']}")
+                print()
 
             # Check for possible strcpy() buffer overflow
             strcpy_result = check_strcpy(
@@ -78,6 +79,7 @@ def scan_file(file_path, display_path):
                 print(f"Line: {strcpy_result['line']}")
                 print(f"Code: {strcpy_result['code']}")
                 print(f"Reason: {strcpy_result['reason']}")
+                print()
 
 
             scanf_result = check_scanf(
@@ -92,7 +94,8 @@ def scan_file(file_path, display_path):
                 print(f"File: {display_path}")
                 print(f"Line: {scanf_result['line']}")
                 print(f"Code: {scanf_result['code']}")
-                print(f"Reason: {scanf_result['reason']}")    
+                print(f"Reason: {scanf_result['reason']}")   
+                print() 
 
             strcat_result = check_strcat(
                 clean_line,
@@ -109,6 +112,7 @@ def scan_file(file_path, display_path):
                 print(f"Line: {strcat_result['line']}")
                 print(f"Code: {strcat_result['code']}")
                 print(f"Reason: {strcat_result['reason']}")
+                print()
 
             printf_result = check_printf_format_string(
                 clean_line,
@@ -124,6 +128,7 @@ def scan_file(file_path, display_path):
                 print(f"Line: {printf_result['line']}")
                 print(f"Code: {printf_result['code']}")
                 print(f"Reason: {printf_result['reason']}")
+                print()
 
             system_result = check_system_command(
                 clean_line,
@@ -139,6 +144,7 @@ def scan_file(file_path, display_path):
                 print(f"Line: {system_result['line']}")
                 print(f"Code: {system_result['code']}")
                 print(f"Reason: {system_result['reason']}")
+                print()
  
     # Only print this after all vulnerability checks are complete
     return vulnerability_found
@@ -212,7 +218,6 @@ def main():
             if vulnerability_found == 0:
                 print("No vulnerabilities detected.")
 
-            print()
             print("==============================")
             print("Scan Summary")
             print("==============================")

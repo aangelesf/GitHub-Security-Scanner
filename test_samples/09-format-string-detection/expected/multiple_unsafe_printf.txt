@@ -3,6 +3,7 @@ File: test_samples/09-format-string-detection/pass/multiple_unsafe_printf.c
 Line: 10
 Code: printf(first);
 Reason: printf() uses user-controlled data directly as the format string.
+
 WARNING: Potential format string vulnerability
 File: test_samples/09-format-string-detection/pass/multiple_unsafe_printf.c
 Line: 11

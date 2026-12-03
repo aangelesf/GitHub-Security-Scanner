@@ -3,6 +3,7 @@ File: test_samples/07-scanf-detection/pass/multiple_unsafe_scanf.c
 Line: 7
 Code: scanf("%s", first);
 Reason: scanf() uses %s without a width limit for first[10], which may overflow the destination buffer.
+
 WARNING: Potential buffer overflow
 File: test_samples/07-scanf-detection/pass/multiple_unsafe_scanf.c
 Line: 8

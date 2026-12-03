@@ -3,6 +3,17 @@
 # imports regular expressions
 import re
 
+#helper 
+def is_function_definition(line):
+    return re.search(
+        r'^\s*(?:static\s+)?'
+        r'(?:void|int|char|long|short|float|double)\s+'
+        r'\w+\s*\([^;]*\)\s*$',
+        line
+    ) is not None
+
+
+
 
 # comment removal 
 def remove_comments(line, in_block_comment):
@@ -353,7 +364,7 @@ def track_user_controlled_input(line, user_controlled):
     # fgets(input, sizeof(input), stdin);
 
     match = re.search(
-        r'\bfgets\s*\(\s*(\w+)\s*,.*?,\s*stdin\s*\)',
+        r'\bfgets\s*\(\s*(\w+)(?:\s*\+\s*[^,]+)?\s*,.*?,\s*stdin\s*\)',
         line
     )
 
@@ -418,7 +429,7 @@ def check_system_command(
 ):
     # Detect system(variable);
     variable_match = re.search(
-        r'\bsystem\s*\(\s*(\w+)\s*\)\s*;',
+        r'\b(?:system|SYSTEM)\s*\(\s*(\w+)\s*\)',
         line
     )
 
@@ -438,7 +449,7 @@ def check_system_command(
 
     # Detect system(argv[index]);
     argv_match = re.search(
-        r'\bsystem\s*\(\s*argv\s*\[\s*\d+\s*\]\s*\)\s*;',
+        r'\b(?:system|SYSTEM)\s*\(\s*argv\s*\[\s*\d+\s*\]\s*\)',
         line
     )
 

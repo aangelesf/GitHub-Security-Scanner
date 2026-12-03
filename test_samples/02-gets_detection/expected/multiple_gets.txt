@@ -3,6 +3,7 @@ File: test_samples/02-gets_detection/pass/multiple_gets.c
 Line: 7
 Code: gets(first);
 Reason: gets() does not limit the amount of input read into the destination buffer.
+
 WARNING: Potential buffer overflow
 File: test_samples/02-gets_detection/pass/multiple_gets.c
 Line: 8

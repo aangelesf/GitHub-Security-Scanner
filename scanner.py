@@ -15,7 +15,8 @@ from vulnerabilities import (
     check_strcat,
     track_user_controlled_input,
     check_printf_format_string,
-    check_system_command
+    check_system_command,
+    is_function_definition
 )
 
 
@@ -45,6 +46,9 @@ def scan_file(file_path, display_path):
             # char buffer[10];
             track_char_buffer(clean_line, buffer_sizes)
             track_char_buffer_length(clean_line, buffer_lengths)
+
+            if is_function_definition(clean_line):
+                user_controlled.clear()
 
             track_user_controlled_input(
                 clean_line,
@@ -172,8 +176,8 @@ def main():
 
             if vulnerability_found == 0:
                 print("No vulnerabilities detected.")
+                print()
 
-            print()
             print("==============================")
             print("Scan Summary")
             print("==============================")
@@ -217,6 +221,7 @@ def main():
         else:
             if vulnerability_found == 0:
                 print("No vulnerabilities detected.")
+                print()
 
             print("==============================")
             print("Scan Summary")

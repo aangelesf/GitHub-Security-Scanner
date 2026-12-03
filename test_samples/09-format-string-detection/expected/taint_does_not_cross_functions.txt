@@ -1,0 +1,12 @@
+WARNING: Potential format string vulnerability
+File: test_samples/09-format-string-detection/fail/taint_does_not_cross_functions.c
+Line: 9
+Code: printf(input);
+Reason: printf() uses user-controlled data directly as the format string.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

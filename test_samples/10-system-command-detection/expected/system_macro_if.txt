@@ -1,0 +1,12 @@
+WARNING: Potential command injection
+File: test_samples/10-system-command-detection/pass/system_macro_if.c
+Line: 12
+Code: if (SYSTEM(command) != 0)
+Reason: system() executes user-controlled data as a shell command.
+
+==============================
+Scan Summary
+==============================
+Files scanned: 1
+Vulnerabilities found: 1
+==============================

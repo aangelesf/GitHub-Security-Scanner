@@ -3,6 +3,7 @@ File: test_samples/08-strcat-detection/pass/multiple_unsafe_strcat.c
 Line: 8
 Code: strcat(first, "de");
 Reason: strcat() requires 6 bytes for first[5], which exceeds the destination buffer.
+
 WARNING: Potential buffer overflow
 File: test_samples/08-strcat-detection/pass/multiple_unsafe_strcat.c
 Line: 9
